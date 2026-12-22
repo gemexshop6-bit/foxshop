@@ -127,9 +127,9 @@
         </div>
         <div class="hero-art" aria-hidden="true">
           <span class="glow"></span>
-          <span class="tile t1"><img src="assets/img/freefire.png" alt=""></span>
-          <span class="tile t2"><img src="assets/img/pubgmobile.png" alt=""></span>
-          <span class="tile t3"><img src="assets/img/netflix.png" alt=""></span>
+          <span class="tile t1"><img src="assets/img/freefire.jpg" alt=""></span>
+          <span class="tile t2"><img src="assets/img/pubgmobile.jpg" alt=""></span>
+          <span class="tile t3"><img src="assets/img/netflix.jpg" alt=""></span>
         </div>
         </div>
       </section>

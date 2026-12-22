@@ -12,7 +12,7 @@ window.SHOP = {
   items: [
     /* ---------------- Games ---------------- */
     {
-      id: "freefire", name: "Free Fire", ar: "فري فاير", cat: "game", img: "freefire.png",
+      id: "freefire", name: "Free Fire", ar: "فري فاير", cat: "game", img: "freefire.jpg",
       tagline: "جواهر وعضويات وبويا باس", tags: ["موبايل", "باتل رويال"], popular: true,
       idLabel: "ايدي اللاعب (ID)", idHint: "رقم من ٨ لـ ١٢ رقم من داخل اللعبة", server: false,
       packages: [
@@ -26,7 +26,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "pubgmobile", name: "PUBG Mobile", ar: "ببجي موبايل", cat: "game", img: "pubgmobile.png",
+      id: "pubgmobile", name: "PUBG Mobile", ar: "ببجي موبايل", cat: "game", img: "pubgmobile.jpg",
       tagline: "شدات UC لكل الباقات", tags: ["موبايل", "باتل رويال"], popular: true,
       idLabel: "ايدي اللاعب (ID)", idHint: "رقم من ٨ لـ ١٢ رقم من بروفايل اللعبة", server: false,
       packages: [
@@ -38,7 +38,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "efootball", name: "eFootball", ar: "إي فوتبول", cat: "game", img: "efootball.png",
+      id: "efootball", name: "eFootball", ar: "إي فوتبول", cat: "game", img: "efootball.jpg",
       tagline: "كوينز ولاعبين", tags: ["موبايل", "رياضة"], popular: true,
       idLabel: "ايدي الحساب (Konami ID)", idHint: "الايدي الظاهر في إعدادات الحساب", server: false,
       packages: [
@@ -49,7 +49,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "valorant", name: "VALORANT", ar: "فالورانت", cat: "game", img: "valorant.png",
+      id: "valorant", name: "VALORANT", ar: "فالورانت", cat: "game", img: "valorant.jpg",
       tagline: "VP لشحن السلاح والمظاهر", tags: ["كمبيوتر", "شوتر"], popular: false,
       idLabel: "Riot ID", idHint: "مثال: PlayerName#1234", server: true,
       packages: [
@@ -59,7 +59,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "callofdutymobile", name: "Call of Duty Mobile", ar: "كول أوف ديوتي موبايل", cat: "game", img: "callofdutymobile.png",
+      id: "callofdutymobile", name: "Call of Duty Mobile", ar: "كول أوف ديوتي موبايل", cat: "game", img: "callofdutymobile.jpg",
       tagline: "CP للسلاح والباس", tags: ["موبايل", "شوتر"], popular: false,
       idLabel: "ايدي اللاعب (UID)", idHint: "من صفحة البروفايل داخل اللعبة", server: false,
       packages: [
@@ -69,7 +69,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "genshinimpact", name: "Genshin Impact", ar: "جينشين إمباكت", cat: "game", img: "genshinimpact.png",
+      id: "genshinimpact", name: "Genshin Impact", ar: "جينشين إمباكت", cat: "game", img: "genshinimpact.jpg",
       tagline: "كريستالز وويلكن", tags: ["موبايل", "كمبيوتر", "مغامرات"], popular: false,
       idLabel: "UID", idHint: "رقم يبدأ بـ ٨ أو ٩ أرقام", server: true,
       packages: [
@@ -79,7 +79,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "fortnite", name: "Fortnite", ar: "فورتنايت", cat: "game", img: "fortnite.png",
+      id: "fortnite", name: "Fortnite", ar: "فورتنايت", cat: "game", img: "fortnite.jpg",
       tagline: "V-Bucks لكل الباقات", tags: ["كمبيوتر", "شوتر"], popular: false,
       idLabel: "اسم الحساب (Epic ID)", idHint: "الايدي بالكامل من إعدادات Epic", server: false,
       packages: [
@@ -90,7 +90,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "roblox", name: "Roblox", ar: "روبلوكس", cat: "game", img: "roblox.png",
+      id: "roblox", name: "Roblox", ar: "روبلوكس", cat: "game", img: "roblox.jpg",
       tagline: "روباكس وPremium", tags: ["موبايل", "كمبيوتر"], popular: false,
       idLabel: "اسم المستخدم (Username)", idHint: "اكتب اسم الحساب بالظبط زي ما هو", server: false,
       packages: [
@@ -100,7 +100,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "mobilelegends", name: "Mobile Legends", ar: "موبايل ليجندز", cat: "game", img: "mobilelegends.png",
+      id: "mobilelegends", name: "Mobile Legends", ar: "موبايل ليجندز", cat: "game", img: "mobilelegends.jpg",
       tagline: "دايموندز فورية", tags: ["موبايل"], popular: false,
       idLabel: "ايدي اللاعب + السيرفر", idHint: "مثال: 123456789 (1234)", server: true,
       packages: [
@@ -110,7 +110,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "clashofclans", name: "Clash of Clans", ar: "كلاش أوف كلانس", cat: "game", img: "clashofclans.png",
+      id: "clashofclans", name: "Clash of Clans", ar: "كلاش أوف كلانس", cat: "game", img: "clashofclans.jpg",
       tagline: "جواهر وGold Pass", tags: ["موبايل", "استراتيجية"], popular: false,
       idLabel: "Player Tag", idHint: "مثال: #8YQ2L9PR", server: false,
       packages: [
@@ -120,7 +120,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "clashroyale", name: "Clash Royale", ar: "كلاش رويال", cat: "game", img: "clashroyale.png",
+      id: "clashroyale", name: "Clash Royale", ar: "كلاش رويال", cat: "game", img: "clashroyale.jpg",
       tagline: "جواهر وتمرير الموسم", tags: ["موبايل", "استراتيجية"], popular: false,
       idLabel: "Player Tag", idHint: "مثال: #9PY0LQ8V", server: false,
       packages: [
@@ -130,7 +130,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "wildrift", name: "League of Legends: Wild Rift", ar: "وايلد ريفت", cat: "game", img: "wildrift.png",
+      id: "wildrift", name: "League of Legends: Wild Rift", ar: "وايلد ريفت", cat: "game", img: "wildrift.jpg",
       tagline: "Wild Cores فورية", tags: ["موبايل"], popular: false,
       idLabel: "Riot ID", idHint: "مثال: PlayerName#1234", server: true,
       packages: [
@@ -139,7 +139,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "eafcmobile", name: "EA FC Mobile", ar: "إي إيه إف سي موبايل", cat: "game", img: "eafcmobile.png",
+      id: "eafcmobile", name: "EA FC Mobile", ar: "إي إيه إف سي موبايل", cat: "game", img: "eafcmobile.jpg",
       tagline: "FC Points", tags: ["موبايل", "رياضة"], popular: false,
       idLabel: "ايدي الحساب", idHint: "من إعدادات الحساب داخل اللعبة", server: false,
       packages: [
@@ -148,7 +148,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "brawlstars", name: "Brawl Stars", ar: "براول ستارز", cat: "game", img: "brawlstars.png",
+      id: "brawlstars", name: "Brawl Stars", ar: "براول ستارز", cat: "game", img: "brawlstars.jpg",
       tagline: "جواهر وBrawl Pass", tags: ["موبايل"], popular: false,
       idLabel: "Player Tag", idHint: "مثال: #2PP0Y8Q", server: false,
       packages: [
@@ -160,7 +160,7 @@ window.SHOP = {
 
     /* ---------------- Subscriptions ---------------- */
     {
-      id: "netflix", name: "Netflix", ar: "نتفليكس", cat: "service", img: "netflix.png",
+      id: "netflix", name: "Netflix", ar: "نتفليكس", cat: "service", img: "netflix.jpg",
       tagline: "باقات HD و 4K", tags: ["أفلام ومسلسلات"], popular: true,
       idLabel: "ايميل الحساب", idHint: "الايميل اللي هيتشحن عليه الاشتراك", server: false,
       packages: [
@@ -169,7 +169,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "tiktokcoins", name: "TikTok Coins", ar: "تيك توك كوينز", cat: "service", img: "tiktokcoins.png",
+      id: "tiktokcoins", name: "TikTok Coins", ar: "تيك توك كوينز", cat: "service", img: "tiktokcoins.jpg",
       tagline: "شحن عملات تيك توك", tags: ["تواصل اجتماعي"], popular: true,
       idLabel: "اسم المستخدم", idHint: "اليوزر نيم بدون @", server: false,
       packages: [
@@ -178,7 +178,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "shahidvip", name: "Shahid VIP", ar: "شاهد VIP", cat: "service", img: "shahidvip.png",
+      id: "shahidvip", name: "Shahid VIP", ar: "شاهد VIP", cat: "service", img: "shahidvip.jpg",
       tagline: "باقات شهرية وسنوية", tags: ["أفلام ومسلسلات"], popular: true,
       idLabel: "ايميل الحساب", idHint: "الايميل المسجل في شاهد", server: false,
       packages: [
@@ -187,13 +187,13 @@ window.SHOP = {
       ]
     },
     {
-      id: "chatgptplus", name: "ChatGPT Plus", ar: "شات جي بي تي بلس", cat: "service", img: "chatgptplus.png",
+      id: "chatgptplus", name: "ChatGPT Plus", ar: "شات جي بي تي بلس", cat: "service", img: "chatgptplus.jpg",
       tagline: "اشتراك شهري", tags: ["ذكاء اصطناعي"], popular: true,
       idLabel: "ايميل الحساب", idHint: "الايميل اللي عليه الحساب", server: false,
       packages: [{ label: "شهري", price: 950 }]
     },
     {
-      id: "spotifypremium", name: "Spotify Premium", ar: "سبوتيفاي بريميوم", cat: "service", img: "spotifypremium.png",
+      id: "spotifypremium", name: "Spotify Premium", ar: "سبوتيفاي بريميوم", cat: "service", img: "spotifypremium.jpg",
       tagline: "فردي أو عائلي", tags: ["موسيقى"], popular: false,
       idLabel: "ايميل الحساب", idHint: "ايميل حساب سبوتيفاي", server: false,
       packages: [
@@ -202,13 +202,13 @@ window.SHOP = {
       ]
     },
     {
-      id: "youtubepremium", name: "YouTube Premium", ar: "يوتيوب بريميوم", cat: "service", img: "youtubepremium.png",
+      id: "youtubepremium", name: "YouTube Premium", ar: "يوتيوب بريميوم", cat: "service", img: "youtubepremium.jpg",
       tagline: "بدون إعلانات + Music", tags: ["موسيقى", "أفلام ومسلسلات"], popular: false,
       idLabel: "ايميل الحساب", idHint: "ايميل حساب جوجل", server: false,
       packages: [{ label: "شهري", price: 180 }]
     },
     {
-      id: "discordnitro", name: "Discord Nitro", ar: "ديسكورد نيترو", cat: "service", img: "discordnitro.png",
+      id: "discordnitro", name: "Discord Nitro", ar: "ديسكورد نيترو", cat: "service", img: "discordnitro.jpg",
       tagline: "Nitro و Nitro Basic", tags: ["تواصل اجتماعي"], popular: false,
       idLabel: "اسم المستخدم", idHint: "اليوزر نيم أو ايميل الحساب", server: false,
       packages: [
@@ -217,7 +217,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "microsoft365", name: "Microsoft 365", ar: "مايكروسوفت ٣٦٥", cat: "service", img: "microsoft365.png",
+      id: "microsoft365", name: "Microsoft 365", ar: "مايكروسوفت ٣٦٥", cat: "service", img: "microsoft365.jpg",
       tagline: "شخصي أو عائلي", tags: ["برامج"], popular: false,
       idLabel: "ايميل الحساب", idHint: "ايميل مايكروسوفت", server: false,
       packages: [
@@ -226,7 +226,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "vpn", name: "VPN مميز", ar: "في بي إن", cat: "service", img: "vpn.png",
+      id: "vpn", name: "VPN مميز", ar: "في بي إن", cat: "service", img: "vpn.jpg",
       tagline: "خطط شهرية وسنوية", tags: ["برامج"], popular: false,
       idLabel: "ايميل الحساب", idHint: "الايميل اللي هيتسجل عليه", server: false,
       packages: [
@@ -235,13 +235,13 @@ window.SHOP = {
       ]
     },
     {
-      id: "osnplus", name: "OSN+", ar: "أو إس إن بلس", cat: "service", img: "osnplus.png",
+      id: "osnplus", name: "OSN+", ar: "أو إس إن بلس", cat: "service", img: "osnplus.jpg",
       tagline: "أفلام ومسلسلات OSN+", tags: ["أفلام ومسلسلات"], popular: false,
       idLabel: "ايميل الحساب", idHint: "ايميل حساب OSN", server: false,
       packages: [{ label: "شهري", price: 220 }]
     },
     {
-      id: "anghamiplus", name: "Anghami Plus", ar: "أنغامي بلس", cat: "service", img: "anghamiplus.png",
+      id: "anghamiplus", name: "Anghami Plus", ar: "أنغامي بلس", cat: "service", img: "anghamiplus.jpg",
       tagline: "فردي أو عائلي", tags: ["موسيقى"], popular: false,
       idLabel: "ايميل الحساب", idHint: "ايميل حساب أنغامي", server: false,
       packages: [
@@ -250,7 +250,7 @@ window.SHOP = {
       ]
     },
     {
-      id: "applemusic", name: "Apple Music", ar: "أبل ميوزك", cat: "service", img: "applemusic.png",
+      id: "applemusic", name: "Apple Music", ar: "أبل ميوزك", cat: "service", img: "applemusic.jpg",
       tagline: "فردي أو طلاب", tags: ["موسيقى"], popular: false,
       idLabel: "Apple ID", idHint: "ايميل الـ Apple ID", server: false,
       packages: [
@@ -259,13 +259,13 @@ window.SHOP = {
       ]
     },
     {
-      id: "disneyplus", name: "Disney+", ar: "ديزني بلس", cat: "service", img: "disneyplus.png",
+      id: "disneyplus", name: "Disney+", ar: "ديزني بلس", cat: "service", img: "disneyplus.jpg",
       tagline: "محتوى ديزني وبيكسار", tags: ["أفلام ومسلسلات"], popular: false,
       idLabel: "ايميل الحساب", idHint: "ايميل حساب ديزني", server: false,
       packages: [{ label: "شهري", price: 200 }]
     },
     {
-      id: "midjourney", name: "Midjourney", ar: "ميدجورني", cat: "service", img: "midjourney.png",
+      id: "midjourney", name: "Midjourney", ar: "ميدجورني", cat: "service", img: "midjourney.jpg",
       tagline: "اشتراك توليد الصور", tags: ["ذكاء اصطناعي"], popular: false,
       idLabel: "ايميل الحساب", idHint: "ايميل حساب ديسكورد/ميدجورني", server: false,
       packages: [{ label: "Basic — شهري", price: 450 }]
