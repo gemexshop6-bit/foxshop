@@ -615,3 +615,8 @@ textarea.input{height:auto;min-height:84px;padding:12px var(--s4);resize:vertica
   background:rgba(255,122,24,.12);border:1px solid rgba(255,122,24,.32);color:var(--brand-soft);font-size:12px;font-weight:800}
 .soc-link{display:inline-flex;align-items:center;gap:8px}
 .soc-link svg{width:16px;height:16px;flex:none}
+
+@media(max-width:759px){
+  .footer{padding-bottom:calc(var(--s8) + 78px)}
+  main{padding-bottom:120px}
+}
