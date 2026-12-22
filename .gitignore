@@ -1,3 +1,7 @@
 node_modules/
 public/assets/img/slider1.png
 public/assets/img/slider2.png
+admin_pin.txt
+orders.db
+uploads/
+__pycache__/
