@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الطلبات — فوكس شوب</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+<style>body{background-image:radial-gradient(700px 400px at 90% -10%,rgba(255,122,24,.12),transparent 60%),radial-gradient(600px 400px at -10% 10%,rgba(124,92,255,.10),transparent 60%)}</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="brand" style="margin-bottom:6px">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1B0B00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4l4 3h8l4-3-1.2 6.2a7 7 0 1 1-13.6 0L4 4z"/>
+        <circle cx="9.2" cy="12.6" r="1.1" fill="#1B0B00" stroke="none"/>
+        <circle cx="14.8" cy="12.6" r="1.1" fill="#1B0B00" stroke="none"/>
+        <path d="M10.4 16.2c1 .7 2.2.7 3.2 0"/>
+      </svg>
+    </span>
+    <span class="brand-txt"><b>FOX'S SHOP</b><span>لوحة الطلبات</span></span>
+  </div>
+
+  <div id="gate" class="admin-card">
+    <h2 style="font-size:18px;font-weight:900;margin-bottom:4px">ادخل الـ PIN</h2>
+    <p class="lede" style="font-size:12.5px;color:var(--text-mute)">لوحة خاصة بصاحب المتجر. الـ PIN مش بيتحفظ في المتصفح.</p>
+    <form class="admin-pin" id="pinForm">
+      <input class="input" id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••">
+      <button class="btn btn-primary" type="submit">دخول</button>
+    </form>
+    <p id="gateMsg" class="lede" style="margin-top:10px"></p>
+  </div>
+
+  <div id="panel" class="hide">
+    <div class="admin-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div>
+        <div style="font-size:12px;color:var(--text-mute)">الطلبات</div>
+        <div id="counts" style="font-size:15px;font-weight:900"></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="refresh">تحديث</button>
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  let pin = sessionStorage.getItem("fx_admin_pin") || "";
+
+  const STATUS = {
+    new: "بانتظار المراجعة",
+    confirmed: "تم تأكيد التحويل",
+    delivered: "تم الشحن",
+    cancelled: "ملغي"
+  };
+  const money = (n) => new Intl.NumberFormat("en-US").format(n);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  async function load() {
+    const r = await fetch("/api/admin/orders", { headers: { "x-admin-pin": pin } });
+    if (r.status === 401) { showGate("الـ PIN غلط"); return; }
+    if (!r.ok) { showGate("مش عارفين نجيب الطلبات دلوقتي"); return; }
+    const rows = await r.json();
+    sessionStorage.setItem("fx_admin_pin", pin);
+    $("#gate").classList.add("hide");
+    $("#panel").classList.remove("hide");
+    const counts = rows.reduce((a, o) => { a[o.status] = (a[o.status] || 0) + 1; return a; }, {});
+    $("#counts").textContent = `${rows.length} طلب · ${counts.new || 0} جديد · ${counts.delivered || 0} تم شحنه`;
+    $("#list").innerHTML = rows.map((o) => `
+      <div class="admin-card">
+        <div class="admin-row">
+          <div class="admin-meta">
+            <b>${esc(o.game_name)} — ${esc(o.pkg_label)}${o.qty > 1 ? " × " + o.qty : ""}</b>
+            <span>رقم الطلب: <b dir="ltr">${esc(o.id)}</b> · ${new Date(o.created_at).toLocaleString("ar-EG")}</span>
+            <span>الايدي: <b dir="ltr">${esc(o.player_id)}</b>${o.server ? " · سيرفر: " + esc(o.server) : ""}</span>
+            <span>التحويل: ${esc(o.method || "-")} · من الرقم <b dir="ltr">${esc(o.sender)}</b>${o.contact ? " · تواصل: " + esc(o.contact) : ""}</span>
+            <span>الإجمالي: <b>${money(o.total)} ج.م</b></span>
+          </div>
+          <a href="#" data-receipt="${esc(o.id)}"><img class="admin-receipt" alt="إيصال" data-img="${esc(o.id)}"></a>
+        </div>
+        <div class="admin-actions">
+          ${Object.keys(STATUS).map((s) => `<button data-set="${esc(o.id)}" data-status="${s}" class="${o.status === s ? (s === "cancelled" ? "off" : "on") : ""}">${STATUS[s]}</button>`).join("")}
+        </div>
+      </div>`).join("");
+
+    for (const o of rows) {
+      const img = document.querySelector('[data-img="' + o.id + '"]');
+      if (!img) continue;
+      const rr = await fetch("/api/admin/orders/" + o.id + "/receipt", { headers: { "x-admin-pin": pin } });
+      if (rr.ok) {
+        const blob = await rr.blob();
+        img.src = URL.createObjectURL(blob);
+      } else {
+        img.alt = "مفيش صورة";
+      }
+    }
+
+    document.querySelectorAll("[data-set]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const r2 = await fetch("/api/admin/orders/" + b.dataset.set + "/status", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-admin-pin": pin },
+          body: JSON.stringify({ status: b.dataset.status })
+        });
+        if (r2.ok) load(); else alert("مش عارفين نحدّث الحالة");
+      })
+    );
+    document.querySelectorAll("[data-receipt]").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const img = document.querySelector('[data-img="' + a.dataset.receipt + '"]');
+        if (img && img.src) window.open(img.src, "_blank");
+      })
+    );
+  }
+
+  function showGate(msg) {
+    $("#panel").classList.add("hide");
+    $("#gate").classList.remove("hide");
+    $("#gateMsg").textContent = msg || "";
+    sessionStorage.removeItem("fx_admin_pin");
+    pin = "";
+  }
+
+  $("#pinForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    pin = $("#pin").value.trim();
+    if (!pin) return;
+    load();
+  });
+  $("#refresh").addEventListener("click", load);
+
+  if (pin) load();
+})();
+</script>
+</body>
+</html>

@@ -433,9 +433,15 @@
         <div class="field">
           <label for="waphone">رقم واتساب للتواصل</label>
           <input class="input" id="waphone" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14" value="${esc(d.playerId && /^01\d{9}$/.test(d.playerId) ? d.playerId : "")}">
-          <span class="hint">هنبعت عليه تأكيد الطلب.</span>
+          <span class="hint">هنبعت عليه تأكيد الطلب لو احتجنا نكلمك.</span>
         </div>
-        <div class="note">مهم: بعد ما تأكد الطلب، ابعت صورة التحويل على واتساب من نفس الصفحة الجاية — من غير الصورة الطلب مش هيتنفذ.</div>
+        <div class="field">
+          <label for="receipt">صورة التحويل</label>
+          <input class="input file-input" id="receipt" type="file" accept="image/*">
+          <span class="hint">صوّر شاشة التحويل من المحفظة أو البنك وارفعها هنا.</span>
+          <div id="receiptPreview" class="receipt-preview"></div>
+        </div>
+        <div class="note">الطلب مش هيتبعت غير لما ترفع صورة التحويل. راجع المبلغ قبل ما تحوّل.</div>
       </section>
 
       <div class="actions">
@@ -454,28 +460,73 @@
     );
     $("#cpNum").addEventListener("click", () => copy(S.transferNumber, "تم نسخ رقم التحويل"));
 
-    $("#confirm").addEventListener("click", () => {
+    // receipt preview
+    $("#receipt").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      const box = $("#receiptPreview");
+      box.innerHTML = "";
+      e.target.classList.remove("err");
+      if (!f) return;
+      if (!/^image\//.test(f.type)) { toast("الملف لازم يكون صورة", "err"); e.target.value = ""; return; }
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(f);
+      img.alt = "صورة التحويل";
+      box.appendChild(img);
+      const cap = document.createElement("span");
+      cap.textContent = "تم اختيار الصورة";
+      box.appendChild(cap);
+    });
+
+    $("#confirm").addEventListener("click", async () => {
       const sender = $("#sender").value.replace(/\s/g, "");
       const waph = $("#waphone").value.replace(/\s/g, "");
+      const file = $("#receipt").files && $("#receipt").files[0];
       let bad = false;
       if (!/^01\d{9}$/.test(sender)) { $("#sender").classList.add("err"); bad = true; }
       if (!/^01\d{9}$/.test(waph)) { $("#waphone").classList.add("err"); bad = true; }
-      if (bad) { toast("اكتب أرقام مصرية صحيحة (١١ رقم)", "err"); return; }
+      if (!file) { $("#receipt").classList.add("err"); bad = true; }
+      if (bad) { toast(file ? "راجع الأرقام (١١ رقم)" : "ارفع صورة التحويل", "err"); return; }
 
-      const order = {
-        id: "FX-" + Date.now().toString(36).slice(-5).toUpperCase(),
-        ts: Date.now(),
-        gameId: d.gameId, gameName: d.gameName, img: d.img,
-        pkgLabel: d.pkgLabel, qty: d.qty, unit: d.unit, total: d.total,
-        playerId: d.playerId, server: d.server,
-        method: method, sender: sender, waphone: waph, status: "pending"
-      };
-      state.orders.unshift(order);
-      state.orders = state.orders.slice(0, 40);
-      write(LS_ORDERS, state.orders);
-      try { sessionStorage.removeItem(SS_DRAFT); } catch (e) {}
-      state.draft = null;
-      location.hash = "#/done/" + order.id;
+      const btn = $("#confirm");
+      btn.disabled = true;
+      const old = btn.textContent;
+      btn.innerHTML = '<span class="spinner"></span> بنحفظ الطلب…';
+
+      try {
+        const fd = new FormData();
+        fd.append("gameId", d.gameId);
+        fd.append("gameName", d.gameName);
+        fd.append("pkgLabel", d.pkgLabel);
+        fd.append("qty", String(d.qty));
+        fd.append("unit", String(d.unit));
+        fd.append("total", String(d.total));
+        fd.append("playerId", d.playerId);
+        fd.append("server", d.server || "");
+        fd.append("method", method);
+        fd.append("sender", sender);
+        fd.append("contact", waph);
+        fd.append("receipt", file);
+
+        const res = await fetch("/api/orders", { method: "POST", body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.id) throw new Error(data.error || "مش عارفين نحفظ الطلب دلوقتي");
+
+        const order = {
+          id: data.id, ts: Date.now(), gameId: d.gameId, gameName: d.gameName, img: d.img,
+          pkgLabel: d.pkgLabel, qty: d.qty, unit: d.unit, total: d.total,
+          playerId: d.playerId, server: d.server, method: method, sender: sender, status: "new"
+        };
+        state.orders.unshift(order);
+        state.orders = state.orders.slice(0, 40);
+        write(LS_ORDERS, state.orders);
+        try { sessionStorage.removeItem(SS_DRAFT); } catch (e) {}
+        state.draft = null;
+        location.hash = "#/done/" + order.id;
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = old;
+        toast(err.message || "حصلت مشكلة، جرب تاني", "err");
+      }
     });
   }
 
@@ -495,34 +546,42 @@
     ].filter(Boolean).join("\n");
   }
 
+  const STATUS = {
+    new: { label: "بانتظار المراجعة", cls: "" },
+    confirmed: { label: "تم تأكيد التحويل", cls: "ok" },
+    delivered: { label: "تم الشحن", cls: "ok" },
+    cancelled: { label: "ملغي", cls: "bad" }
+  };
+  const statusOf = (s) => STATUS[s] || STATUS.new;
+
   function doneView(orderId) {
     const o = state.orders.find((x) => x.id === orderId);
     if (!o) { location.hash = "#/orders"; return; }
+    const st = statusOf(o.status);
     app.innerHTML = `
       <section class="panel success fade-in">
         <div class="tick">${ic.check}</div>
-        <h2>تم إنشاء طلبك</h2>
-        <p class="lede">فاضل خطوة واحدة: ابعت صورة التحويل على واتساب.</p>
+        <h2>وصلنا طلبك</h2>
+        <p class="lede">صورة التحويل وصلت مع الطلب. هنراجعها ونشحن على الايدي اللي كتبته.</p>
         <div style="margin-top:12px"><span class="order-no">${o.id}<button class="copy-btn" id="cpId" style="margin-inline-start:6px">${ic.copy}</button></span></div>
+        <div style="margin-top:10px"><span class="status ${st.cls}">${st.label}</span></div>
 
         <div class="summary-card" style="text-align:start">
           <div class="srow"><span class="k">المنتج</span><span class="v">${esc(o.gameName)}</span></div>
           <div class="srow"><span class="k">الباقة</span><span class="v">${esc(o.pkgLabel)}${o.qty > 1 ? " × " + o.qty : ""}</span></div>
           <div class="srow"><span class="k">الايدي</span><span class="v" dir="ltr">${esc(o.playerId)}</span></div>
-          <div class="srow"><span class="k">طريقة التحويل</span><span class="v">${esc(o.method)}</span></div>
+          <div class="srow"><span class="k">طريقة التحويل</span><span class="v">${esc(o.method || "")}</span></div>
           <div class="srow total"><span class="k">الإجمالي</span><span class="v">${money(o.total)} ج.م</span></div>
         </div>
 
         <div class="actions" style="flex-direction:column">
-          <a class="btn btn-wa btn-block" href="${wa(orderText(o))}" target="_blank" rel="noopener">${ic.wa} ابعت صورة التحويل على واتساب</a>
-          <button class="btn btn-ghost btn-block" id="cpAll">${ic.copy} نسخ تفاصيل الطلب</button>
-          <a class="btn btn-ghost btn-block" href="#/orders">طلباتي</a>
+          <a class="btn btn-primary btn-block" href="#/orders">متابعة طلباتي</a>
+          <a class="btn btn-ghost btn-block" href="#/">اشحن حاجة تانية</a>
         </div>
-        <p class="lede" style="margin-top:14px">الطلب محفوظ على جهازك برقم ${o.id}. لو قفلت الصفحة تقدر تلاقيه في «طلباتي».</p>
+        <p class="lede" style="margin-top:14px">احفظ رقم الطلب ${o.id} — بيه تتابع حالة الطلب من صفحة «طلباتي».</p>
       </section>
     `;
     $("#cpId").addEventListener("click", () => copy(o.id, "تم نسخ رقم الطلب"));
-    $("#cpAll").addEventListener("click", () => copy(orderText(o), "تم نسخ تفاصيل الطلب"));
   }
 
   function ordersView() {
@@ -531,9 +590,11 @@
       <div class="page-head"><a class="back" href="#/" aria-label="رجوع">${ic.back}</a><div class="crumbs"><b>طلباتي</b></div></div>
       <section class="section" style="margin-top:18px">
         <div class="section-head"><h2>طلباتك</h2><span class="hint">${list.length ? list.length + " طلب" : ""}</span></div>
-        ${list.length ? "" : `<div class="empty">${ic.box}<p>لسه مفيش طلبات.</p><p style="font-size:12px;margin-top:4px"><a href="#/" style="color:var(--brand-soft)">اختار لعبة وابدأ</a></p></div>`}
+        ${list.length ? "" : `<div class="empty">${ic.box}<p>لسه مفيش طلبات على الجهاز ده.</p><p style="font-size:12px;margin-top:4px"><a href="#/" style="color:var(--brand-soft)">اختار لعبة وابدأ</a></p></div>`}
         <div id="ordersList">
-          ${list.map((o) => `
+          ${list.map((o) => {
+            const st = statusOf(o.status);
+            return `
             <article class="order-card" data-oid="${o.id}">
               <div class="order-top">
                 <img src="assets/img/${o.img}" alt="">
@@ -541,7 +602,7 @@
                   <b>${esc(o.gameName)}</b>
                   <span>${esc(o.pkgLabel)}${o.qty > 1 ? " × " + o.qty : ""} · ${new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(o.ts))}</span>
                 </div>
-                <span class="status">بانتظار التأكيد</span>
+                <span class="status ${st.cls}" data-status="${o.id}">${st.label}</span>
               </div>
               <div class="summary-card" style="margin-top:12px;padding:12px">
                 <div class="srow"><span class="k">رقم الطلب</span><span class="v" dir="ltr">${o.id}</span></div>
@@ -549,28 +610,43 @@
                 <div class="srow total"><span class="k">الإجمالي</span><span class="v">${money(o.total)} ج.م</span></div>
               </div>
               <div class="actions" style="margin-top:12px">
-                <a class="btn btn-wa btn-sm" href="${wa(orderText(o))}" target="_blank" rel="noopener">${ic.wa} واتساب</a>
-                <button class="btn btn-ghost btn-sm" data-copy="${o.id}">نسخ التفاصيل</button>
-                <button class="btn btn-ghost btn-sm" data-del="${o.id}" aria-label="حذف الطلب">حذف</button>
+                <button class="btn btn-ghost btn-sm" data-copy="${o.id}">نسخ رقم الطلب</button>
+                <button class="btn btn-ghost btn-sm" data-del="${o.id}" aria-label="حذف الطلب من الجهاز">حذف</button>
               </div>
-            </article>`).join("")}
+            </article>`;
+          }).join("")}
         </div>
+        <p class="lede" style="margin-top:14px">الحالة بتتحدث من السيرفر. لو الطلب مش ظاهر هنا، ابعت رقمه على واتساب وهنشوفه.</p>
       </section>
     `;
     app.querySelectorAll("[data-copy]").forEach((b) =>
-      b.addEventListener("click", () => {
-        const o = state.orders.find((x) => x.id === b.dataset.copy);
-        if (o) copy(orderText(o), "تم نسخ تفاصيل الطلب");
-      })
+      b.addEventListener("click", () => copy(b.dataset.copy, "تم نسخ رقم الطلب"))
     );
     app.querySelectorAll("[data-del]").forEach((b) =>
       b.addEventListener("click", () => {
         state.orders = state.orders.filter((x) => x.id !== b.dataset.del);
         write(LS_ORDERS, state.orders);
-        toast("اتحذف من جهازك");
+        toast("اتحذف من الجهاز");
         ordersView();
       })
     );
+
+    list.forEach(async (o) => {
+      try {
+        const r = await fetch("/api/orders/" + encodeURIComponent(o.id));
+        if (!r.ok) return;
+        const d = await r.json();
+        if (!d || !d.status) return;
+        o.status = d.status;
+        const el = app.querySelector('[data-status="' + o.id + '"]');
+        if (el) {
+          const st = statusOf(d.status);
+          el.className = "status " + st.cls;
+          el.textContent = st.label;
+        }
+        write(LS_ORDERS, state.orders);
+      } catch (e) {}
+    });
   }
 
   function helpView() {
