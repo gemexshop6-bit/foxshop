@@ -1,0 +1,16 @@
+{
+  "name": "فوكس شوب — شحن ألعاب واشتراكات",
+  "short_name": "فوكس شوب",
+  "description": "شحن ألعاب واشتراكات رقمية بأسعار نهائية بالجنيه المصري.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05050A",
+  "theme_color": "#05050A",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
