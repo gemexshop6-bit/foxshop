@@ -114,6 +114,8 @@ body[data-page="game"] main{padding-bottom:150px}
   background:var(--brand-grad);box-shadow:var(--shadow-brand);flex:none;
 }
 .brand-mark svg{width:22px;height:22px;display:block}
+.brand-logo{height:42px;width:auto;display:block;flex:none}
+.foot-logo{height:34px}
 .brand-txt{display:flex;flex-direction:column;line-height:1.05}
 .brand-txt b{font-size:14.5px;letter-spacing:.06em;font-weight:900;direction:ltr}
 .brand-txt span{font-size:10.5px;color:var(--text-mute);letter-spacing:.02em}
@@ -543,6 +545,7 @@ textarea.input{height:auto;min-height:84px;padding:12px var(--s4);resize:vertica
 .hero-grid{display:block}
 .hero-art{display:none}
 @media(min-width:920px){
+  .brand-logo{height:46px}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s6);align-items:center}
   .hero-art{display:block;position:relative;height:330px}
   .hero-art .tile{
