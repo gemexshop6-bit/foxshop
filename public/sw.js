@@ -1,5 +1,5 @@
 /* Fox's Shop — light offline shell */
-const CACHE = "fx-v2";
+const CACHE = "fx-v3";
 const SHELL = ["/", "/index.html", "/assets/app.css", "/assets/app.js", "/assets/data.js", "/manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
